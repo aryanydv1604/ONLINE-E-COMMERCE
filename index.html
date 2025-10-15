@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple E-commerce</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">MyStore</div>
+    <div class="search-wrap">
+      <input id="search" placeholder="Search products..." />
+      <select id="sort">
+        <option value="default">Sort</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+      </select>
+    </div>
+    <button id="cart-btn" aria-label="Open cart">Cart (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="products" id="products"></section>
+  </main>
+
+  <aside class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="close-cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total">Total: ₹<span id="cart-total">0.00</span></div>
+      <button id="checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
